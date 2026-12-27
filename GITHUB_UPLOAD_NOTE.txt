@@ -1,0 +1,1 @@
+Extract this ZIP locally, then upload its files to your PRIVATE GitHub repository. Do not upload the ZIP as-is and expect GitHub to unpack it. See SOURCE_REVIEW_NOTES.md.
