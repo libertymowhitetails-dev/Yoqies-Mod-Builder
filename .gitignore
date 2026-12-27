@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.build-venv/
+.venv/
+venv/
+.pytest_cache/
+
+# PyInstaller output
+build/
+dist/
+*.spec.bak
+
+# Game assets, game file exports, private mods and save data
+*.bl
+*.blo
+*.bin
+*.aaf
+*.sarc
+*.rtpc
+*.ee
+*.ammotunec
+*.zip
+*.7z
+*.rar
+*.exe
+*.dll
+*.ico
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.dds
+*.tga
+*.ogg
+*.wav
+*.mp3
+*.log
+*.db
+*.sqlite
+savegames/
+ModBackups/
+InstalledMods/
