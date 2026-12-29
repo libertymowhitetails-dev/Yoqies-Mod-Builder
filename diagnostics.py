@@ -1,3 +1,4 @@
+from asset_store import AssetArchive
 from pathlib import Path
 import re, zipfile, json, subprocess
 from detection import game_candidates, CONFIG
@@ -28,7 +29,7 @@ def report():
     if not found:lines.append('Steam launch options could not be verified; check Steam Properties manually.')
     state=CONFIG.parent/'InstalledMods'/(digest(str(root).encode())+'.json')
     old=json.loads(state.read_text()) if state.exists() else {}
-    with zipfile.ZipFile(Path(__file__).parent/'ammo_assets.zip') as z:
+    with AssetArchive(Path(__file__).parent/'ammo_assets.zip') as z:
         for scope, entries in old.items():
             lines.append(f'{scope}: {len(entries)} managed overrides')
             for rel,h in entries.items():
