@@ -10,6 +10,7 @@ python -m venv .build-venv || goto fail
 call .build-venv\Scripts\activate.bat || goto fail
 python -m pip install -r requirements.txt pyinstaller || goto fail
 python -m PyInstaller --clean --noconfirm "Mod Builder.spec" || goto fail
+python tools\verify_windows_dist.py || goto fail
 if not exist "dist\Mod Builder\Mod Builder.exe" goto fail
 echo Build complete: dist\Mod Builder\Mod Builder.exe
 exit /b 0
