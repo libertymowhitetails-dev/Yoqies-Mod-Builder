@@ -1,3 +1,4 @@
+from asset_store import AssetArchive
 from pathlib import Path
 import tempfile,zipfile
 import player_reference as ref
@@ -9,7 +10,7 @@ def catalog():
 def payload(edits):
  from modbuilder import mods,mods2
  result={}
- with tempfile.TemporaryDirectory() as tmp,zipfile.ZipFile(ROOT/'player_assets.zip') as z:
+ with tempfile.TemporaryDirectory() as tmp,AssetArchive(ROOT/'player_assets.zip') as z:
   old=(mods.APP_DIR_PATH,mods.ORG_DIR_PATH,mods.MOD_PATH)
   try:
    mods.APP_DIR_PATH=Path(tmp);mods.ORG_DIR_PATH=Path(tmp)/'org';mods.MOD_PATH=Path(tmp)/'mod'
