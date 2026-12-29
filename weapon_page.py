@@ -1,3 +1,4 @@
+from asset_store import AssetArchive
 from PySide6.QtWidgets import *
 from PySide6.QtCore import Qt
 from pathlib import Path
@@ -34,7 +35,7 @@ class AmmoPage(QWidget):
    b=QPushButton(label); b.clicked.connect(fn); right.addWidget(b)
   self.status=QLabel(); layout.addWidget(self.status); self.search.textChanged.connect(self.refresh); self.list.currentItemChanged.connect(self.select)
   try:
-   with zipfile.ZipFile(Path(__file__).parent/'ammo_assets.zip') as z:
+   with AssetArchive(Path(__file__).parent/'ammo_assets.zip') as z:
     self.original={n:z.read(n) for n in z.namelist() if n.endswith('.ammotunec')}
    self.weapons=(Path(__file__).parent/'weapon_catalog.txt').read_text().splitlines(); self.refresh(); self.status.setText(f'{len(self.original)} ammunition files loaded')
   except Exception as e:self.status.setText(str(e))
