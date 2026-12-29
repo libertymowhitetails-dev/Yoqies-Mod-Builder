@@ -1,3 +1,4 @@
+from asset_store import AssetArchive
 """Experimental reserve placement limits; preserve zero (unavailable) entries."""
 import struct, zipfile
 from pathlib import Path
@@ -17,7 +18,7 @@ def records(b):
   for i in range(nc):walk(((d+9*np+3)&~3)+12*i)
  walk(8);return out
 def originals():
- with zipfile.ZipFile(ASSETS) as z:return {n:z.read(n) for n in z.namelist()}
+ with AssetArchive(ASSETS) as z:return {n:z.read(n) for n in z.namelist()}
 def payload(edits):
  edits=dict(edits)
  if "decoys" in edits:
