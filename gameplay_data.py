@@ -1,3 +1,4 @@
+from asset_store import AssetArchive
 import os
 os.environ.setdefault("NUMBA_DISABLE_JIT","1")
 """Adapted from RyMaxim COTW Mod Builder 2.10.0 (MIT). Build in temporary staging only."""
@@ -10,9 +11,9 @@ ARCHIVE='global/global_animal_types.bl'
 REWARD='settings/hp_settings/player_rewards.bin'
 LURE='settings/hp_settings/animal_interest.bin'
 def assets():
- with zipfile.ZipFile(ASSETS) as z:return {n:z.read(n) for n in z.namelist()}
+ with AssetArchive(ASSETS) as z:return {n:z.read(n) for n in z.namelist()}
 def allowed_paths():
- with zipfile.ZipFile(ASSETS) as z:
+ with AssetArchive(ASSETS) as z:
   return {ANIMAL,ARCHIVE,REWARD,LURE}|{n.replace('modded/no_intro/','') for n in z.namelist() if n.startswith('modded/no_intro/')}|{n.replace('modded/scope_lenses/','models/hp_sights/lenses/textures/') for n in z.namelist() if n.startswith('modded/scope_lenses/')}
 def population_patch(data, reserve_id, multiplier):
  from modbuilder.plugins.increase_reserve_population import _population_updates,TROPHY_LODGE_IDS
