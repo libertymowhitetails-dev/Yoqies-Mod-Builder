@@ -1,3 +1,4 @@
+from asset_store import AssetArchive
 import struct, zipfile
 from pathlib import Path
 ASSETS=Path(__file__).with_name('ammo_entities.zip')
@@ -34,7 +35,7 @@ def rebuild(data,name,original,modified):
 
 def payload(edits,originals):
  out=dict(edits)
- with zipfile.ZipFile(ASSETS) as z:
+ with AssetArchive(ASSETS) as z:
   for name,b in edits.items():
    entity=name.rsplit('.',1)[0]+'.ee'; out[entity]=rebuild(z.read(entity),name,originals[name],b)
  return out
